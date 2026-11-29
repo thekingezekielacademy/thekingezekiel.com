@@ -175,6 +175,12 @@ function HiddenCourseBundlePage() {
       subtitle: 'Learn how to use these skills to offer services and create new income opportunities.',
       href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzWwEOvif3DALhmY2oqnf48P',
     },
+    {
+      title: 'MAKE.COM',
+      subtitle: 'Create Advanced Automated Workflows',
+      href: 'https://www.youtube.com/playlist?list=PLTN0SRhUbpf0',
+      notice: 'Still under construction — more videos are being added',
+    },
   ];
 
   return (
@@ -210,6 +216,11 @@ function HiddenCourseBundlePage() {
               <p className="mt-3 text-sm leading-relaxed text-portfolio-muted sm:text-base">
                 {item.subtitle}
               </p>
+              {item.notice && (
+                <p className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-portfolio-gold/80 sm:text-sm">
+                  {item.notice}
+                </p>
+              )}
 
               <div className="mt-6">
                 <a

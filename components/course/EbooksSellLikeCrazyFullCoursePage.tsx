@@ -19,12 +19,6 @@ const courseItems = [
     subtitle: "Create Book, Sell and Earn from Amazon KDP",
     href: "https://www.youtube.com/playlist?list=PLJgVUrDMslzVeApy3El_qbiczL1Uw8YeS",
   },
-  {
-    title: "MAKE.COM",
-    subtitle: "Create Advanced Automated Workflows",
-    href: "https://www.youtube.com/playlist?list=PLTN0SRhUbpf0",
-    notice: "Still under construction — more videos are being added",
-  },
 ];
 
 export default function EbooksSellLikeCrazyFullCoursePage() {
@@ -59,11 +53,6 @@ export default function EbooksSellLikeCrazyFullCoursePage() {
               {item.subtitle && (
                 <p className="mt-3 text-sm leading-relaxed text-portfolio-muted sm:text-base">
                   {item.subtitle}
-                </p>
-              )}
-              {item.notice && (
-                <p className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-portfolio-gold/80 sm:text-sm">
-                  {item.notice}
                 </p>
               )}
               <div className="mt-6">
