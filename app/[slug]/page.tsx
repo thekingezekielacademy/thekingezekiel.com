@@ -10,6 +10,8 @@ import WaSalesMachineLandingPage from '../../components/course/WaSalesMachineLan
 import WaSalesMachineFullPackagePage from '../../components/course/WaSalesMachineFullPackagePage';
 import EbookSalesLandingPage from '../../components/course/EbookSalesLandingPage';
 import EbooksSellLikeCrazyFullCoursePage from '../../components/course/EbooksSellLikeCrazyFullCoursePage';
+import GoogleAdsSimplifiedFullCoursePage from '../../components/course/GoogleAdsSimplifiedFullCoursePage';
+import TiktokAdsMasteryFullCoursePage from '../../components/course/TiktokAdsMasteryFullCoursePage';
 import {
   FromImportationToSalesAdPage,
   FromImportationToSalesCoursePage,
@@ -19,6 +21,8 @@ import { VisionFooter } from '../../components/portfolio/VisionFooter';
 import { Navbar } from '../../components/portfolio/Navbar';
 
 const hiddenSlug = 'full-package-ai-business-automation-monetization';
+const googleAdsSimplifiedSlug = 'google-ads-simplified-full-course';
+const tiktokAdsMasterySlug = 'tiktok-ads-mastery-full-course';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -82,6 +86,36 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
+  if (slug === googleAdsSimplifiedSlug) {
+    return {
+      title: 'Google Ads Simplified | King Ezekiel',
+      description: 'Learn how to set up and run Google Ads the simple way — target the right people and get results without the confusion.',
+      robots: {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      },
+    };
+  }
+
+  if (slug === tiktokAdsMasterySlug) {
+    return {
+      title: 'TikTok Ads Mastery | King Ezekiel',
+      description: 'Master TikTok Ads from zero to live — set up campaigns, target the right audience, and start running ads that convert.',
+      robots: {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      },
+    };
+  }
+
   if (slug === 'for-ad-wa-sales-machine') {
     return {
       title: 'WA Sales Machine — WhatsApp Automation + Facebook Ads | King Ezekiel',
@@ -131,6 +165,8 @@ export async function generateStaticParams() {
 
   slugs.push(
     'full-package-ai-business-automation-monetization',
+    'google-ads-simplified-full-course',
+    'tiktok-ads-mastery-full-course',
     'ad-for-from-importation-to-sales',
     'full-course-from-importation-to-sales',
   );
@@ -283,6 +319,14 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
 
   if (slug === 'ebooks-sell-like-crazy-full-course') {
     return <EbooksSellLikeCrazyFullCoursePage />;
+  }
+
+  if (slug === googleAdsSimplifiedSlug) {
+    return <GoogleAdsSimplifiedFullCoursePage />;
+  }
+
+  if (slug === tiktokAdsMasterySlug) {
+    return <TiktokAdsMasteryFullCoursePage />;
   }
 
   const filePath = path.join(process.cwd(), `data/pages/${slug}.json`);
