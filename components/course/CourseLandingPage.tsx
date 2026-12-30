@@ -35,30 +35,84 @@ function CTAButton({
   );
 }
 
-function Hero() {
+export type CourseLandingVariant = "default" | "vibe-coding" | "automation";
+
+type VariantConfig = {
+  whatsappUrl: string;
+  eyebrow: string;
+  headline: string;
+  subheadline: string;
+  description1: string;
+  description2: string;
+  coreModuleNumbers?: string[];
+  finalHeadline: string;
+};
+
+const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
+  default: {
+    whatsappUrl: WHATSAPP_URL,
+    eyebrow: "PRACTICAL AI + AUTOMATION COURSE",
+    headline: "AI BUSINESS AUTOMATION & MONETIZATION",
+    subheadline:
+      "Build it. Automate it. Monetize it — all made super easy. No coding. No story. No stress.",
+    description1:
+      "Want to use AI to automate your business, save time, create faster, or even build a new source of income?",
+    description2:
+      "Learn practical AI and automation skills you can actually use — whether you're automating your own business or turning these skills into income.",
+    finalHeadline: "Build It. Automate It. Monetize It.",
+  },
+  "vibe-coding": {
+    whatsappUrl: "https://wa.link/cmvish",
+    eyebrow: "VIBE CODING WITH AI",
+    headline: "BUILD & MONETIZE YOUR OWN APP USING AI (VIBE CODING)",
+    subheadline:
+      "Betting apps, LMS, blogs, anything — I built an app that made over 150K in less than a month without running any ad.",
+    description1:
+      "Let me show you how to build your own app using AI — no coding degree, no expensive developer, no stress.",
+    description2:
+      "Learn how to build complete web applications with AI and turn them into real income.",
+    coreModuleNumbers: ["5", "7", "8"],
+    finalHeadline: "Build & Monetize Your Own App With AI.",
+  },
+  automation: {
+    whatsappUrl: "https://wa.link/y2ws5k",
+    eyebrow: "5-MINUTE BEGINNER AUTOMATION",
+    headline: "MAKE.COM, ZAPIER & N8N ARE HARD — LEARN THIS INSTEAD",
+    subheadline:
+      "Just 5 mins automation setup. Let me simplify automation for you, even as a total beginner.",
+    description1:
+      "Stop struggling with complex tools. Learn how to automate your WhatsApp, social media, and business workflows in minutes.",
+    description2:
+      "Automate repetitive work, save time, and turn your automation skills into income.",
+    coreModuleNumbers: ["1", "2", "6", "7", "8"],
+    finalHeadline: "Automate Your Business. Monetize Your Skills.",
+  },
+};
+
+function Hero({ config }: { config: VariantConfig }) {
   return (
     <header className="pt-8 pb-8 sm:pt-10 md:pt-12">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="rounded-[28px] border border-portfolio-border bg-[radial-gradient(circle_at_top,_rgba(212,175,55,0.14),_transparent_40%)] p-6 sm:p-8 md:p-10 lg:p-12">
           <div className="mx-auto max-w-4xl text-center">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.28em] text-portfolio-gold/90 sm:text-xs">
-              PRACTICAL AI + AUTOMATION COURSE
+              {config.eyebrow}
             </p>
             <h1 className="text-4xl font-bold leading-none tracking-[-0.04em] text-white sm:text-5xl md:text-6xl lg:text-[5rem]">
-              AI BUSINESS AUTOMATION &amp; MONETIZATION
+              {config.headline}
             </h1>
             <p className="mt-6 text-lg font-semibold text-portfolio-fg sm:text-xl md:text-2xl">
-              Build it. Automate it. Monetize it — all made super easy. No coding. No story. No stress.
+              {config.subheadline}
             </p>
             <p className="mt-4 text-base leading-relaxed text-portfolio-muted sm:text-lg">
-              Want to use AI to automate your business, save time, create faster, or even build a new source of income?
+              {config.description1}
             </p>
             <p className="mt-4 text-base leading-relaxed text-portfolio-fg sm:text-lg">
-              Learn practical AI and automation skills you can actually use — whether you&apos;re automating your own business or turning these skills into income.
+              {config.description2}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <CTAButton />
+              <CTAButton href={config.whatsappUrl} />
             </div>
 
             <div className="mt-10 grid gap-3 border-t border-portfolio-border pt-6 text-left sm:grid-cols-3">
@@ -259,7 +313,12 @@ function Footer() {
   );
 }
 
-export default function CourseLandingPage() {
+export default function CourseLandingPage({
+  variant = "default",
+}: {
+  variant?: CourseLandingVariant;
+} = {}) {
+  const config = VARIANT_CONFIGS[variant];
   const modules = [
     {
       number: "1",
@@ -349,18 +408,38 @@ export default function CourseLandingPage() {
       ],
       accent: true,
     },
+    {
+      number: "8",
+      title: "100X Sales System",
+      subtitle: "This will teach you how to sell anything to anyone.",
+      videoUrl: "",
+      points: [
+        "Proven frameworks to position and pitch any offer",
+        "Turning attention and leads into paying customers",
+        "Handling objections and closing sales with confidence",
+        "Repeatable sales systems you can apply to any product or service",
+      ],
+      accent: true,
+    },
   ];
+
+  const coreModules = config.coreModuleNumbers
+    ? modules.filter((m) => config.coreModuleNumbers!.includes(m.number))
+    : modules;
+  const bonusModules = config.coreModuleNumbers
+    ? modules.filter((m) => !config.coreModuleNumbers!.includes(m.number))
+    : [];
 
   return (
     <main className="min-h-screen bg-portfolio-bg selection:bg-portfolio-gold selection:text-black">
       <div className="mx-auto max-w-[1400px] border-x border-portfolio-border bg-portfolio-bg p-0 shadow-[0_0_30px_rgba(0,0,0,0.35)]">
-        <Hero />
+        <Hero config={config} />
 
         <VideoSection />
 
         <section className="py-6 sm:py-8">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
-            <CTAButton className="w-full sm:w-auto" />
+            <CTAButton href={config.whatsappUrl} className="w-full sm:w-auto" />
             <p className="mt-3 text-sm text-portfolio-muted">Get lifetime access + support group.</p>
           </div>
         </section>
@@ -417,15 +496,33 @@ export default function CourseLandingPage() {
             </div>
 
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {modules.map((module) => (
+              {coreModules.map((module) => (
                 <CourseModule key={module.number} {...module} />
               ))}
             </div>
 
+            {bonusModules.length > 0 && (
+              <div className="mt-12">
+                <div className="mb-6 text-center">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-portfolio-gold">
+                    INCLUDED BONUSES
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl">
+                    Plus Full Access To These Bonus Modules
+                  </h3>
+                </div>
+                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                  {bonusModules.map((module) => (
+                    <CourseModule key={module.number} {...module} />
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="mt-12 rounded-[24px] border border-portfolio-border bg-[linear-gradient(90deg,_rgba(212,175,55,0.05),_rgba(37,99,235,0.05))] p-6 sm:p-8">
               <div className="grid gap-4 text-center sm:grid-cols-2 lg:grid-cols-4">
                 {[
-                  ["7-IN-1 PRACTICAL COURSE", ""],
+                  ["8-IN-1 PRACTICAL COURSE", ""],
                   ["45+ PRACTICAL VIDEOS", ""],
                   ["LIFETIME ACCESS", ""],
                   ["SUPPORT GROUP", ""],
@@ -452,7 +549,7 @@ export default function CourseLandingPage() {
               Ready to Build, Automate &amp; Monetize With AI?
             </h3>
             <div className="mt-6 flex justify-center">
-              <CTAButton />
+              <CTAButton href={config.whatsappUrl} />
             </div>
             <p className="mt-3 text-sm text-portfolio-muted">Get lifetime access and start learning at your own pace.</p>
           </div>
@@ -486,7 +583,7 @@ export default function CourseLandingPage() {
                 You just need to know how to use the right tools to solve real problems.
               </p>
               <div className="mt-6 flex justify-center">
-                <CTAButton />
+                <CTAButton href={config.whatsappUrl} />
               </div>
             </div>
           </div>
@@ -506,13 +603,13 @@ export default function CourseLandingPage() {
         <section className="py-14 sm:py-18">
           <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
             <h2 className="text-4xl font-bold tracking-[-0.04em] text-white sm:text-5xl md:text-6xl">
-              Build It. Automate It. Monetize It.
+              {config.finalHeadline}
             </h2>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-portfolio-muted sm:text-lg">
               Learn practical AI and automation skills to simplify your business — or turn what you learn into a new income opportunity.
             </p>
             <div className="mt-8 flex justify-center">
-              <CTAButton />
+              <CTAButton href={config.whatsappUrl} />
             </div>
             <p className="mt-3 text-sm text-portfolio-muted">Lifetime Access + Support Group</p>
           </div>

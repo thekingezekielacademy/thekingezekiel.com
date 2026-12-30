@@ -289,6 +289,14 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
     return <CourseLandingPage />;
   }
 
+  if (slug === 'for-ad-vibe-coding') {
+    return <CourseLandingPage variant="vibe-coding" />;
+  }
+
+  if (slug === 'for-ad-automation') {
+    return <CourseLandingPage variant="automation" />;
+  }
+
   if (slug === 'ad-build-community') {
     return <AdBuildCommunityLandingPage />;
   }
