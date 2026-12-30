@@ -6,7 +6,7 @@ import { CoursePreviewVideo } from "./CoursePreviewVideo";
 import { ResaleRightsSection } from "./ResaleRightsSection";
 
 export const WHATSAPP_URL =
-  process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "https://wa.link/5mwqzs";
+  process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "https://wa.link/y2ws5k";
 
 type CTAButtonProps = {
   label?: string;
