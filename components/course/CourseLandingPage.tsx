@@ -39,6 +39,7 @@ export type CourseLandingVariant = "default" | "vibe-coding" | "automation";
 
 type VariantConfig = {
   whatsappUrl: string;
+  videoId: string;
   eyebrow: string;
   headline: string;
   subheadline: string;
@@ -51,6 +52,7 @@ type VariantConfig = {
 const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   default: {
     whatsappUrl: WHATSAPP_URL,
+    videoId: "qrNpaTaC0FQ",
     eyebrow: "PRACTICAL AI + AUTOMATION COURSE",
     headline: "AI BUSINESS AUTOMATION & MONETIZATION",
     subheadline:
@@ -63,6 +65,7 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   },
   "vibe-coding": {
     whatsappUrl: "https://wa.link/cmvish",
+    videoId: "LUN7GhzJ6OE",
     eyebrow: "VIBE CODING WITH AI",
     headline: "BUILD & MONETIZE YOUR OWN APP USING AI (VIBE CODING)",
     subheadline:
@@ -76,6 +79,7 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   },
   automation: {
     whatsappUrl: "https://wa.link/y2ws5k",
+    videoId: "qrNpaTaC0FQ",
     eyebrow: "5-MINUTE BEGINNER AUTOMATION",
     headline: "MAKE.COM, ZAPIER & N8N ARE HARD — LEARN THIS INSTEAD",
     subheadline:
@@ -143,10 +147,10 @@ function Hero({ config }: { config: VariantConfig }) {
   );
 }
 
-function VideoSection() {
+function VideoSection({ videoId }: { videoId: string }) {
   return (
     <CoursePreviewVideo
-      videoId="qrNpaTaC0FQ"
+      videoId={videoId}
       title="AI Business Automation and Monetization course preview"
       description="See exactly what you&apos;ll learn, how the course works, and what you can build with AI."
     />
@@ -435,7 +439,7 @@ export default function CourseLandingPage({
       <div className="mx-auto max-w-[1400px] border-x border-portfolio-border bg-portfolio-bg p-0 shadow-[0_0_30px_rgba(0,0,0,0.35)]">
         <Hero config={config} />
 
-        <VideoSection />
+        <VideoSection videoId={config.videoId} />
 
         <section className="py-6 sm:py-8">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
@@ -496,8 +500,12 @@ export default function CourseLandingPage({
             </div>
 
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {coreModules.map((module) => (
-                <CourseModule key={module.number} {...module} />
+              {coreModules.map((module, index) => (
+                <CourseModule
+                  key={module.title}
+                  {...module}
+                  number={String(index + 1)}
+                />
               ))}
             </div>
 
@@ -512,8 +520,12 @@ export default function CourseLandingPage({
                   </h3>
                 </div>
                 <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-                  {bonusModules.map((module) => (
-                    <CourseModule key={module.number} {...module} />
+                  {bonusModules.map((module, index) => (
+                    <CourseModule
+                      key={module.title}
+                      {...module}
+                      number={String(coreModules.length + index + 1)}
+                    />
                   ))}
                 </div>
               </div>
