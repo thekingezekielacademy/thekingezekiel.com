@@ -46,7 +46,15 @@ type VariantConfig = {
   description1: string;
   description2: string;
   coreModuleNumbers?: string[];
+  whyParagraph1: string;
+  whyParagraph2: string;
+  whyCard1Title: string;
+  whyCard1Text: string;
+  whyCard2Title: string;
+  whyCard2Text: string;
+  midCtaHeadline: string;
   finalHeadline: string;
+  finalDescription: string;
 };
 
 const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
@@ -61,7 +69,20 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
       "Want to use AI to automate your business, save time, create faster, or even build a new source of income?",
     description2:
       "Learn practical AI and automation skills you can actually use — whether you're automating your own business or turning these skills into income.",
+    whyParagraph1:
+      "I created this course because so many business owners have been reaching out, asking how to automate their businesses, simplify repetitive tasks, and save time.",
+    whyParagraph2:
+      "And for those who want to turn AI & automation skills into income, I created it for you too.",
+    whyCard1Title: "For Business Owners",
+    whyCard1Text:
+      "Automate repetitive work, customer communication and business processes.",
+    whyCard2Title: "For AI & Automation Learners",
+    whyCard2Text:
+      "Learn practical skills you can use to offer services and create new income opportunities.",
+    midCtaHeadline: "Ready to Build, Automate & Monetize With AI?",
     finalHeadline: "Build It. Automate It. Monetize It.",
+    finalDescription:
+      "Learn practical AI and automation skills to simplify your business — or turn what you learn into a new income opportunity.",
   },
   "vibe-coding": {
     whatsappUrl: "https://wa.link/cmvish",
@@ -75,7 +96,20 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
     description2:
       "Learn how to build complete web applications with AI and turn them into real income.",
     coreModuleNumbers: ["5", "7", "8"],
+    whyParagraph1:
+      "I created this course because so many people want to build their own apps, websites, and digital products — without spending years learning to code or paying developers ₦1M+.",
+    whyParagraph2:
+      "And for those who want to turn AI app-building into steady income — either by launching their own apps or freelancing for clients — I created it for you too.",
+    whyCard1Title: "For App Builders & Founders",
+    whyCard1Text:
+      "Build and launch your own apps, SaaS, blogs, or digital products with AI and earn directly from them.",
+    whyCard2Title: "For Freelancers & Skill Monetizers",
+    whyCard2Text:
+      "Use AI app-building to deliver websites and web apps for paying clients on Upwork, LinkedIn, Instagram, and beyond.",
+    midCtaHeadline: "Ready to Build & Monetize Your Own App With AI?",
     finalHeadline: "Build & Monetize Your Own App With AI.",
+    finalDescription:
+      "Learn how to build complete apps with AI, launch your own products, or get paid building for clients.",
   },
   automation: {
     whatsappUrl: "https://wa.link/y2ws5k",
@@ -89,7 +123,20 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
     description2:
       "Automate repetitive work, save time, and turn your automation skills into income.",
     coreModuleNumbers: ["1", "2", "6", "7", "8"],
+    whyParagraph1:
+      "I created this course because so many business owners have been reaching out, asking how to automate their businesses without getting stuck in complicated tools like Make.com, Zapier, or n8n.",
+    whyParagraph2:
+      "And for those who want to learn simple 5-minute automation and turn it into a steady income skill, I created it for you too.",
+    whyCard1Title: "For Business Owners",
+    whyCard1Text:
+      "Automate repetitive work, WhatsApp replies, social media DMs, and follow-ups in minutes.",
+    whyCard2Title: "For Automation Freelancers",
+    whyCard2Text:
+      "Package simple, practical automation setups as a service and get paid by businesses that need them.",
+    midCtaHeadline: "Ready to Simplify Automation & Monetize It?",
     finalHeadline: "Automate Your Business. Monetize Your Skills.",
+    finalDescription:
+      "Learn simple 5-minute automation to save time in your business — or turn it into a paid service.",
   },
 };
 
@@ -459,29 +506,25 @@ export default function CourseLandingPage({
             </div>
 
             <div className="mx-auto max-w-4xl space-y-4 text-lg leading-relaxed text-portfolio-muted">
-              <p>
-                I created this course because so many business owners have been reaching out, asking how to automate their businesses, simplify repetitive tasks, and save time.
-              </p>
-              <p>
-                And for those who want to turn AI &amp; automation skills into income, I created it for you too.
-              </p>
+              <p>{config.whyParagraph1}</p>
+              <p>{config.whyParagraph2}</p>
             </div>
 
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               <div className="rounded-[24px] border border-portfolio-border bg-portfolio-card p-6">
                 <h3 className="text-xl font-semibold uppercase tracking-[0.18em] text-portfolio-gold">
-                  For Business Owners
+                  {config.whyCard1Title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-portfolio-muted">
-                  Automate repetitive work, customer communication and business processes.
+                  {config.whyCard1Text}
                 </p>
               </div>
               <div className="rounded-[24px] border border-portfolio-border bg-portfolio-card p-6">
                 <h3 className="text-xl font-semibold uppercase tracking-[0.18em] text-portfolio-gold">
-                  For AI &amp; Automation Learners
+                  {config.whyCard2Title}
                 </h3>
                 <p className="mt-3 text-base leading-relaxed text-portfolio-muted">
-                  Learn practical skills you can use to offer services and create new income opportunities.
+                  {config.whyCard2Text}
                 </p>
               </div>
             </div>
@@ -558,7 +601,7 @@ export default function CourseLandingPage({
         <section className="py-8 sm:py-10">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
             <h3 className="text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl">
-              Ready to Build, Automate &amp; Monetize With AI?
+              {config.midCtaHeadline}
             </h3>
             <div className="mt-6 flex justify-center">
               <CTAButton href={config.whatsappUrl} />
@@ -618,7 +661,7 @@ export default function CourseLandingPage({
               {config.finalHeadline}
             </h2>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-portfolio-muted sm:text-lg">
-              Learn practical AI and automation skills to simplify your business — or turn what you learn into a new income opportunity.
+              {config.finalDescription}
             </p>
             <div className="mt-8 flex justify-center">
               <CTAButton href={config.whatsappUrl} />
