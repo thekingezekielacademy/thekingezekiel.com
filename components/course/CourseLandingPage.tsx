@@ -37,15 +37,22 @@ function CTAButton({
 
 export type CourseLandingVariant = "default" | "vibe-coding" | "automation";
 
+type HeroPillar = { title: string; text: string };
+type AudienceItem = { title: string; text: string };
+
 type VariantConfig = {
   whatsappUrl: string;
   videoId: string;
+  videoTitle: string;
+  videoDescription: string;
   eyebrow: string;
   headline: string;
   subheadline: string;
   description1: string;
   description2: string;
+  heroPillars: [HeroPillar, HeroPillar, HeroPillar];
   coreModuleNumbers?: string[];
+  curriculumSubtitle: string;
   whyParagraph1: string;
   whyParagraph2: string;
   whyCard1Title: string;
@@ -53,6 +60,7 @@ type VariantConfig = {
   whyCard2Title: string;
   whyCard2Text: string;
   midCtaHeadline: string;
+  audienceCards: AudienceItem[];
   finalHeadline: string;
   finalDescription: string;
 };
@@ -61,6 +69,9 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   default: {
     whatsappUrl: WHATSAPP_URL,
     videoId: "qrNpaTaC0FQ",
+    videoTitle: "AI Business Automation and Monetization course preview",
+    videoDescription:
+      "See exactly what you'll learn, how the course works, and what you can build with AI.",
     eyebrow: "PRACTICAL AI + AUTOMATION COURSE",
     headline: "AI BUSINESS AUTOMATION & MONETIZATION",
     subheadline:
@@ -69,6 +80,13 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
       "Want to use AI to automate your business, save time, create faster, or even build a new source of income?",
     description2:
       "Learn practical AI and automation skills you can actually use — whether you're automating your own business or turning these skills into income.",
+    heroPillars: [
+      { title: "BUILD", text: "Bots, websites and AI systems" },
+      { title: "AUTOMATE", text: "Tasks, replies and business flows" },
+      { title: "MONETIZE", text: "Skills that can become income" },
+    ],
+    curriculumSubtitle:
+      "No unnecessary theory. You'll learn practical AI, automation and digital skills you can actually use.",
     whyParagraph1:
       "I created this course because so many business owners have been reaching out, asking how to automate their businesses, simplify repetitive tasks, and save time.",
     whyParagraph2:
@@ -80,6 +98,32 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
     whyCard2Text:
       "Learn practical skills you can use to offer services and create new income opportunities.",
     midCtaHeadline: "Ready to Build, Automate & Monetize With AI?",
+    audienceCards: [
+      {
+        title: "BUSINESS OWNERS",
+        text: "For business owners who want to automate repetitive tasks, customer replies, follow-ups and everyday processes.",
+      },
+      {
+        title: "ENTREPRENEURS",
+        text: "For entrepreneurs who want to use AI to create faster, build digital systems and simplify their businesses.",
+      },
+      {
+        title: "CONTENT CREATORS",
+        text: "For creators who want to use AI for video clipping, editing, content production and workflow automation.",
+      },
+      {
+        title: "FREELANCERS & DIGITAL MARKETERS",
+        text: "For people who want practical AI and automation skills they can offer as services.",
+      },
+      {
+        title: "BEGINNERS",
+        text: "For people starting with AI who want practical, step-by-step projects rather than complicated technical theory.",
+      },
+      {
+        title: "PEOPLE WHO WANT TO MAKE MONEY WITH AI",
+        text: "For anyone who wants to turn AI, automation and digital skills into sellable services.",
+      },
+    ],
     finalHeadline: "Build It. Automate It. Monetize It.",
     finalDescription:
       "Learn practical AI and automation skills to simplify your business — or turn what you learn into a new income opportunity.",
@@ -87,6 +131,9 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   "vibe-coding": {
     whatsappUrl: "https://wa.link/cmvish",
     videoId: "LUN7GhzJ6OE",
+    videoTitle: "Vibe Coding — Build & Monetize Your Own App Using AI",
+    videoDescription:
+      "See how to build complete web apps with AI without coding — and how to monetize them.",
     eyebrow: "VIBE CODING WITH AI",
     headline: "BUILD & MONETIZE YOUR OWN APP USING AI (VIBE CODING)",
     subheadline:
@@ -95,7 +142,14 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
       "Let me show you how to build your own app using AI — no coding degree, no expensive developer, no stress.",
     description2:
       "Learn how to build complete web applications with AI and turn them into real income.",
+    heroPillars: [
+      { title: "BUILD", text: "Apps, SaaS, blogs & websites with AI" },
+      { title: "LAUNCH", text: "No coding degree or ₦1M+ dev fees" },
+      { title: "MONETIZE", text: "Your own apps or client freelancing" },
+    ],
     coreModuleNumbers: ["5", "7", "8"],
+    curriculumSubtitle:
+      "No unnecessary theory. You'll learn how to build real apps with AI, monetize them, and sell your skills.",
     whyParagraph1:
       "I created this course because so many people want to build their own apps, websites, and digital products — without spending years learning to code or paying developers ₦1M+.",
     whyParagraph2:
@@ -107,6 +161,32 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
     whyCard2Text:
       "Use AI app-building to deliver websites and web apps for paying clients on Upwork, LinkedIn, Instagram, and beyond.",
     midCtaHeadline: "Ready to Build & Monetize Your Own App With AI?",
+    audienceCards: [
+      {
+        title: "ASPIRING APP FOUNDERS",
+        text: "For anyone with an app idea (betting apps, LMS, blogs, SaaS) who wants to build and launch it with AI.",
+      },
+      {
+        title: "FREELANCERS & DEVELOPERS",
+        text: "For freelancers who want to build websites and full-stack web apps faster for paying clients.",
+      },
+      {
+        title: "NON-TECHNICAL CREATORS",
+        text: "For people with zero coding background who want to build real, working software using plain English.",
+      },
+      {
+        title: "SIDE HUSTLERS",
+        text: "For anyone who wants to build digital products that can generate income without running ads.",
+      },
+      {
+        title: "BEGINNERS",
+        text: "For beginners who want step-by-step, practical app-building projects instead of boring coding theory.",
+      },
+      {
+        title: "PEOPLE WHO WANT TO SELL SKILLS",
+        text: "For anyone who wants to combine AI app-building with the 100X Sales System to land high-paying clients.",
+      },
+    ],
     finalHeadline: "Build & Monetize Your Own App With AI.",
     finalDescription:
       "Learn how to build complete apps with AI, launch your own products, or get paid building for clients.",
@@ -114,6 +194,9 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   automation: {
     whatsappUrl: "https://wa.link/y2ws5k",
     videoId: "qrNpaTaC0FQ",
+    videoTitle: "5-Minute Beginner Automation Course Preview",
+    videoDescription:
+      "See how to automate WhatsApp, social media, and business workflows in 5 minutes — no Make.com, Zapier, or n8n.",
     eyebrow: "5-MINUTE BEGINNER AUTOMATION",
     headline: "MAKE.COM, ZAPIER & N8N ARE HARD — LEARN THIS INSTEAD",
     subheadline:
@@ -122,7 +205,14 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
       "Stop struggling with complex tools. Learn how to automate your WhatsApp, social media, and business workflows in minutes.",
     description2:
       "Automate repetitive work, save time, and turn your automation skills into income.",
+    heroPillars: [
+      { title: "SIMPLIFY", text: "5-minute setup, no Make/Zapier/n8n" },
+      { title: "AUTOMATE", text: "WhatsApp, DMs, leads & follow-ups" },
+      { title: "MONETIZE", text: "Turn automation into paid services" },
+    ],
     coreModuleNumbers: ["1", "2", "6", "7", "8"],
+    curriculumSubtitle:
+      "No complicated tools. You'll learn simple, 5-minute automation workflows you can set up and monetize.",
     whyParagraph1:
       "I created this course because so many business owners have been reaching out, asking how to automate their businesses without getting stuck in complicated tools like Make.com, Zapier, or n8n.",
     whyParagraph2:
@@ -134,6 +224,32 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
     whyCard2Text:
       "Package simple, practical automation setups as a service and get paid by businesses that need them.",
     midCtaHeadline: "Ready to Simplify Automation & Monetize It?",
+    audienceCards: [
+      {
+        title: "BUSINESS OWNERS",
+        text: "For business owners tired of replying to every DM and WhatsApp message manually.",
+      },
+      {
+        title: "MAKE / ZAPIER / N8N STRUGGLERS",
+        text: "For anyone who found Make.com, Zapier, or n8n too complex and wants a 5-minute alternative.",
+      },
+      {
+        title: "ONLINE SELLERS",
+        text: "For vendors and marketers who want 24/7 automated replies, follow-ups, and lead capture.",
+      },
+      {
+        title: "AUTOMATION FREELANCERS",
+        text: "For people who want to set up simple business automations for clients and get paid.",
+      },
+      {
+        title: "TOTAL BEGINNERS",
+        text: "For complete beginners who want step-by-step automation setups without technical headaches.",
+      },
+      {
+        title: "PEOPLE WHO WANT TO SELL SKILLS",
+        text: "For anyone who wants to pair automation skills with the 100X Sales System to close clients.",
+      },
+    ],
     finalHeadline: "Automate Your Business. Monetize Your Skills.",
     finalDescription:
       "Learn simple 5-minute automation to save time in your business — or turn it into a paid service.",
@@ -167,22 +283,16 @@ function Hero({ config }: { config: VariantConfig }) {
             </div>
 
             <div className="mt-10 grid gap-3 border-t border-portfolio-border pt-6 text-left sm:grid-cols-3">
-              {[
-                "BUILD",
-                "AUTOMATE",
-                "MONETIZE",
-              ].map((item) => (
+              {config.heroPillars.map((pillar) => (
                 <div
-                  key={item}
+                  key={pillar.title}
                   className="rounded-2xl border border-portfolio-border bg-portfolio-card/70 p-4 text-center"
                 >
                   <div className="text-xs font-semibold uppercase tracking-[0.22em] text-portfolio-gold">
-                    {item}
+                    {pillar.title}
                   </div>
                   <div className="mt-2 text-sm text-portfolio-muted">
-                    {item === "BUILD" && "Bots, websites and AI systems"}
-                    {item === "AUTOMATE" && "Tasks, replies and business flows"}
-                    {item === "MONETIZE" && "Skills that can become income"}
+                    {pillar.text}
                   </div>
                 </div>
               ))}
@@ -194,12 +304,12 @@ function Hero({ config }: { config: VariantConfig }) {
   );
 }
 
-function VideoSection({ videoId }: { videoId: string }) {
+function VideoSection({ title, description, videoId }: { title: string; description: string; videoId: string }) {
   return (
     <CoursePreviewVideo
       videoId={videoId}
-      title="AI Business Automation and Monetization course preview"
-      description="See exactly what you&apos;ll learn, how the course works, and what you can build with AI."
+      title={title}
+      description={description}
     />
   );
 }
@@ -486,7 +596,11 @@ export default function CourseLandingPage({
       <div className="mx-auto max-w-[1400px] border-x border-portfolio-border bg-portfolio-bg p-0 shadow-[0_0_30px_rgba(0,0,0,0.35)]">
         <Hero config={config} />
 
-        <VideoSection videoId={config.videoId} />
+        <VideoSection
+          videoId={config.videoId}
+          title={config.videoTitle}
+          description={config.videoDescription}
+        />
 
         <section className="py-6 sm:py-8">
           <div className="mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8">
@@ -538,7 +652,7 @@ export default function CourseLandingPage({
                 What You&apos;ll Learn
               </h2>
               <p className="mt-4 text-base text-portfolio-muted sm:text-lg">
-                No unnecessary theory. You&apos;ll learn practical AI, automation and digital skills you can actually use.
+                {config.curriculumSubtitle}
               </p>
             </div>
 
@@ -618,12 +732,9 @@ export default function CourseLandingPage({
               </h2>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              <AudienceCard title="BUSINESS OWNERS" text="For business owners who want to automate repetitive tasks, customer replies, follow-ups and everyday processes." />
-              <AudienceCard title="ENTREPRENEURS" text="For entrepreneurs who want to use AI to create faster, build digital systems and simplify their businesses." />
-              <AudienceCard title="CONTENT CREATORS" text="For creators who want to use AI for video clipping, editing, content production and workflow automation." />
-              <AudienceCard title="FREELANCERS &amp; DIGITAL MARKETERS" text="For people who want practical AI and automation skills they can offer as services." />
-              <AudienceCard title="BEGINNERS" text="For people starting with AI who want practical, step-by-step projects rather than complicated technical theory." />
-              <AudienceCard title="PEOPLE WHO WANT TO MAKE MONEY WITH AI" text="For anyone who wants to turn AI, automation and digital skills into sellable services." />
+              {config.audienceCards.map((card) => (
+                <AudienceCard key={card.title} title={card.title} text={card.text} />
+              ))}
             </div>
           </div>
         </section>
