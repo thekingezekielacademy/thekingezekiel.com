@@ -73,7 +73,20 @@ export default function VibeCodingPaymentPage() {
           </p>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/5 p-3.5 text-center">
+        <div className="mt-4 rounded-2xl border border-portfolio-gold/40 bg-portfolio-card p-3.5 text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-portfolio-gold">
+            PAY INTO:
+          </p>
+          <p className="mt-1 text-sm font-bold text-white">ACCESS BANK</p>
+          <p className="mt-0.5 text-lg font-extrabold tracking-wider text-[#25D366]">
+            1421411738
+          </p>
+          <p className="mt-0.5 text-xs font-semibold text-portfolio-fg">
+            OLUGBODE OLUWASEYI EZEKIEL
+          </p>
+        </div>
+
+        <div className="mt-4 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/5 p-3.5 text-center">
           <p className="text-xs leading-relaxed text-portfolio-fg">
             <span className="font-semibold text-white">Instruction:</span> After making the payment, click the button below and you&apos;ll be given access immediately.
           </p>
