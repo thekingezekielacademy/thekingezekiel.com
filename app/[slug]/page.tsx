@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import CourseLandingPage from '../../components/course/CourseLandingPage';
 import VibeCodingPaymentPage from '../../components/course/VibeCodingPaymentPage';
+import AutomationPaymentPage from '../../components/course/AutomationPaymentPage';
 import AdBuildCommunityLandingPage from '../../components/course/AdBuildCommunityLandingPage';
 import FiveWaysToEarnOnlineKePage from '../../components/course/FiveWaysToEarnOnlineKePage';
 import WaSalesMachineLandingPage from '../../components/course/WaSalesMachineLandingPage';
@@ -300,6 +301,10 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
 
   if (slug === 'for-ad-automation') {
     return <CourseLandingPage variant="automation" />;
+  }
+
+  if (slug === 'for-ad-automation-payment') {
+    return <AutomationPaymentPage />;
   }
 
   if (slug === 'ad-build-community') {
