@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 type CoursePreviewVideoProps = {
   videoId: string;
@@ -14,13 +14,10 @@ export function CoursePreviewVideo({
   description,
 }: CoursePreviewVideoProps) {
   const [isMuted, setIsMuted] = useState(true);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
   function toggleMute() {
-    const player = document.getElementById(
-      "course-preview-video",
-    ) as HTMLIFrameElement | null;
-
-    player?.contentWindow?.postMessage(
+    iframeRef.current?.contentWindow?.postMessage(
       JSON.stringify({
         event: "command",
         func: isMuted ? "unMute" : "mute",
@@ -46,7 +43,7 @@ export function CoursePreviewVideo({
         <div className="relative overflow-hidden rounded-[28px] border border-portfolio-border bg-portfolio-card shadow-2xl">
           <div className="relative aspect-video w-full bg-black">
             <iframe
-              id="course-preview-video"
+              ref={iframeRef}
               className="pointer-events-none absolute inset-0 h-full w-full"
               tabIndex={-1}
               src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&enablejsapi=1&rel=0&loop=1&playlist=${videoId}`}
