@@ -7,6 +7,7 @@ import CourseLandingPage from '../../components/course/CourseLandingPage';
 import VibeCodingPaymentPage from '../../components/course/VibeCodingPaymentPage';
 import AutomationPaymentPage from '../../components/course/AutomationPaymentPage';
 import CreateAndSellCoursesPhonePage from '../../components/course/CreateAndSellCoursesPhonePage';
+import CreateAndSellCoursesFullPackagePage from '../../components/course/CreateAndSellCoursesFullPackagePage';
 import AdBuildCommunityLandingPage from '../../components/course/AdBuildCommunityLandingPage';
 import FiveWaysToEarnOnlineKePage from '../../components/course/FiveWaysToEarnOnlineKePage';
 import WaSalesMachineLandingPage from '../../components/course/WaSalesMachineLandingPage';
@@ -310,6 +311,10 @@ export default async function DynamicPage({ params }: { params: Promise<{ slug: 
 
   if (slug === 'for-ad-create-and-sell-courses-on-phone') {
     return <CreateAndSellCoursesPhonePage />;
+  }
+
+  if (slug === 'full-package-create-and-sell-courses-on-phone') {
+    return <CreateAndSellCoursesFullPackagePage />;
   }
 
   if (slug === 'ad-build-community') {
