@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ResaleRightsSection } from "./ResaleRightsSection";
 
-export const WHATSAPP_URL = "https://www.waautopilot.com/f/AWAJ4S";
+export const WHATSAPP_URL = "https://wa.link/5h40ko";
 
 function CTAButton({
   label = "BUY VIA WHATSAPP",
@@ -280,16 +280,28 @@ export default function CreateAndSellCoursesPhonePage() {
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               <AudienceCard
-                title="EXPERTS &amp; SKILL HOLDERS"
-                text="Anyone who knows something valuable and wants to turn that knowledge into passive income."
+                title="PASSIVE INCOME SEEKERS"
+                text="People who want to earn passive income selling their knowledge — create once on your phone and sell repeatedly."
+              />
+              <AudienceCard
+                title="KNOWLEDGE &amp; SKILL HOLDERS"
+                text="People who have valuable knowledge or experience and want a clear, step-by-step way to package and monetize it."
+              />
+              <AudienceCard
+                title="GROW YOUR FANBASE &amp; CUSTOMERS"
+                text="People who want to help others solve real problems while growing a loyal fanbase and paying customer base."
+              />
+              <AudienceCard
+                title="CURIOUS ABOUT COURSE SELLING"
+                text="People who are curious about how others earn by selling their knowledge online and want to see the exact blueprint."
               />
               <AudienceCard
                 title="PHONE-ONLY CREATORS"
-                text="People without a laptop who want to create slides, record tutorials, design flyers, and run ads from their phone."
+                text="People without a laptop who want to create slides in under 5 mins, record tutorials, design flyers, and run ads from their phone."
               />
               <AudienceCard
-                title="BEGINNER MARKETERS"
-                text="Total beginners who want to learn Facebook ads in under 30 minutes and automate WhatsApp sales 24/7."
+                title="BEGINNERS TO ADS &amp; AUTOMATION"
+                text="Total beginners who want to set up Facebook ads in under 30 mins and automate WhatsApp replies 24/7."
               />
             </div>
           </div>
