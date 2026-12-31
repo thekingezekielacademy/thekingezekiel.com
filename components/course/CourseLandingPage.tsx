@@ -6,7 +6,7 @@ import { CoursePreviewVideo } from "./CoursePreviewVideo";
 import { ResaleRightsSection } from "./ResaleRightsSection";
 
 export const WHATSAPP_URL =
-  process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "https://wa.link/y2ws5k";
+  process.env.NEXT_PUBLIC_WHATSAPP_URL ?? "https://www.waautopilot.com/f/AWAJ4S";
 
 type CTAButtonProps = {
   label?: string;
@@ -129,7 +129,7 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
       "Learn practical AI and automation skills to simplify your business — or turn what you learn into a new income opportunity.",
   },
   "vibe-coding": {
-    whatsappUrl: "https://wa.link/cmvish",
+    whatsappUrl: "https://www.waautopilot.com/f/32UZSD",
     videoId: "LUN7GhzJ6OE",
     videoTitle: "Vibe Coding — Build & Monetize Your Own App Using AI",
     videoDescription:
