@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { CoursePreviewVideo } from "./CoursePreviewVideo";
 import { ResaleRightsSection } from "./ResaleRightsSection";
 
-export const WHATSAPP_URL = "https://wa.link/5h40ko";
+export const WHATSAPP_URL = "https://wa.link/ms2vjd";
 
 function CTAButton({
   label = "BUY VIA WHATSAPP",
