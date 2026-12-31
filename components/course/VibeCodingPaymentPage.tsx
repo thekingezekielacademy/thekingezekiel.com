@@ -64,7 +64,7 @@ export default function VibeCodingPaymentPage() {
           <p className="text-xs leading-relaxed text-portfolio-fg sm:text-sm">
             That&apos;s why I created{" "}
             <span className="font-semibold text-portfolio-gold">
-              AI Business Automation &amp; Monetization
+              BUILD &amp; MONETIZE YOUR OWN APP USING AI (VIBE CODING)
             </span>{" "}
             — to help you build, automate, and turn what you build into real income.
           </p>
