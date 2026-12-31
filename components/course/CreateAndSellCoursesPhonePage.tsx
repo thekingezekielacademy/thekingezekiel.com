@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { CoursePreviewVideo } from "./CoursePreviewVideo";
-import { ResaleRightsSection } from "./ResaleRightsSection";
 
 export const WHATSAPP_URL = "https://wa.link/ms2vjd";
 
@@ -256,8 +255,6 @@ export default function CreateAndSellCoursesPhonePage() {
           title="How to Create and Sell Courses Online Using Only Your Phone"
           description="See how you can create, advertise, and sell courses online using only your phone."
         />
-
-        <ResaleRightsSection />
 
         <section id="curriculum" className="py-14 sm:py-18">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
