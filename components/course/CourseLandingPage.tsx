@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { YouTubePlayer } from "../renderer/DynamicComponents";
 import { CoursePreviewVideo } from "./CoursePreviewVideo";
 import { ResaleRightsSection } from "./ResaleRightsSection";
@@ -256,6 +256,46 @@ const VARIANT_CONFIGS: Record<CourseLandingVariant, VariantConfig> = {
   },
 };
 
+function PriceChangeTimer() {
+  const [timeLeft, setTimeLeft] = useState({ hours: 23, minutes: 59, seconds: 59 });
+
+  useEffect(() => {
+    const updateTimer = () => {
+      const now = new Date();
+      const endOfDay = new Date(now);
+      endOfDay.setHours(23, 59, 59, 999);
+      const diff = Math.max(0, endOfDay.getTime() - now.getTime());
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      setTimeLeft({ hours, minutes, seconds });
+    };
+
+    updateTimer();
+    const interval = setInterval(updateTimer, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+
+  return (
+    <div className="mx-auto mt-8 max-w-md rounded-2xl border border-portfolio-border bg-portfolio-card/80 p-4 text-center">
+      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-portfolio-gold">
+        Price Change Timer: {pad(timeLeft.hours)}h : {pad(timeLeft.minutes)}m : {pad(timeLeft.seconds)}s
+      </p>
+      <p className="mt-2 text-sm font-medium text-red-500 line-through">
+        Original Price: ₦7,500
+      </p>
+      <p className="mt-1 text-lg font-bold text-[#25D366] sm:text-xl">
+        New Year Giveaway Price: Just ₦2,000
+      </p>
+      <p className="mt-1 text-xs text-portfolio-muted">
+        Grab it before the price changes
+      </p>
+    </div>
+  );
+}
+
 function Hero({ config }: { config: VariantConfig }) {
   return (
     <header className="pt-8 pb-8 sm:pt-10 md:pt-12">
@@ -278,7 +318,9 @@ function Hero({ config }: { config: VariantConfig }) {
               {config.description2}
             </p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <PriceChangeTimer />
+
+            <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <CTAButton href={config.whatsappUrl} />
             </div>
 
