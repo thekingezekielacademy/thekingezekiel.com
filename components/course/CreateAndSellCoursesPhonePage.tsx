@@ -278,6 +278,12 @@ export default function CreateAndSellCoursesPhonePage() {
           </div>
         </section>
 
+        <CoursePreviewVideo
+          videoId="lMrN7umhyVQ"
+          title="WATCH THIS BEFORE YOU DECIDE"
+          description="You can sell what you have, no more shying away. It is time to share."
+        />
+
         <section id="audience" className="py-14 sm:py-18">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 text-center">
