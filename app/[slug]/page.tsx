@@ -179,47 +179,75 @@ export async function generateStaticParams() {
 }
 
 function HiddenCourseBundlePage() {
-  const courseItems = [
+  const courseGroups = [
     {
-      title: 'WHATSAPP AUTOMATION + PRO FACEBOOK ADS',
-      subtitle: 'Automate replies, messages, comments and customer interactions.',
-      href: 'https://www.youtube.com/playlist?list=PLSQqShcvhT5Y',
+      groupTitle: 'AI Agents & Automation',
+      groupSubtitle: 'Automate your replies, bots, and business workflows.',
+      items: [
+        {
+          title: 'WHATSAPP AUTOMATION + PRO FACEBOOK ADS',
+          subtitle: 'Automate replies, messages, comments and customer interactions.',
+          href: 'https://www.youtube.com/playlist?list=PLSQqShcvhT5Y',
+        },
+        {
+          title: 'AI PERSONAL & BUSINESS ASSISTANT',
+          subtitle: 'Create bots that can answer questions, assist customers and handle repetitive tasks.',
+          href: 'https://www.youtube.com/playlist?list=PLNwPfqrAot40',
+        },
+        {
+          title: 'INSTAGRAM & FACEBOOK AUTOMATION',
+          subtitle: 'Reduce repetitive work and stay on top of your leads and customers.',
+          href: 'https://www.youtube.com/playlist?list=PLe69uTmcMbyA',
+        },
+        {
+          title: 'MAKE.COM',
+          subtitle: 'Create Advanced Automated Workflows',
+          href: 'https://www.youtube.com/playlist?list=PLTN0SRhUbpf0',
+          notice: 'Still under construction — more videos are being added',
+        },
+      ],
     },
     {
-      title: 'AI PERSONAL & BUSINESS ASSISTANT',
-      subtitle: 'Create bots that can answer questions, assist customers and handle repetitive tasks.',
-      href: 'https://www.youtube.com/playlist?list=PLNwPfqrAot40',
+      groupTitle: 'Vibe Coding & AI Creation',
+      groupSubtitle: 'Build websites, apps, prompts, and automated video content with AI.',
+      items: [
+        {
+          title: 'VIBECODING - FULL-STACK WEB DEVELOPMENT WITH AI',
+          subtitle: 'Use AI to create functional websites and full-stack applications without starting everything from scratch.',
+          href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzVRr_hfwyxpvqUpt22yzojT',
+        },
+        {
+          title: 'PROMPT ENGINEERING MASTERCLASS',
+          subtitle: 'Learn how to give AI the right instructions and get more useful outputs.',
+          href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzXfWVUjZW0-XpQK3IO8oDUa',
+        },
+        {
+          title: 'AI VIDEO AUTO CLIPPING, EDITING & POSTING(SCHEDULING)',
+          subtitle: 'Turn long videos into engaging short-form content faster.',
+          href: 'https://www.youtube.com/playlist?list=PLBkgEpssuZ8s',
+        },
+      ],
     },
     {
-      title: 'INSTAGRAM & FACEBOOK AUTOMATION',
-      subtitle: 'Reduce repetitive work and stay on top of your leads and customers.',
-      href: 'https://www.youtube.com/playlist?list=PLe69uTmcMbyA',
-    },
-    {
-      title: 'PROMPT ENGINEERING MASTERCLASS',
-      subtitle: 'Learn how to give AI the right instructions and get more useful outputs.',
-      href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzXfWVUjZW0-XpQK3IO8oDUa',
-    },
-    {
-      title: 'VIBECODING - FULL-STACK WEB DEVELOPMENT WITH AI',
-      subtitle: 'Use AI to create functional websites and full-stack applications without starting everything from scratch.',
-      href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzVRr_hfwyxpvqUpt22yzojT',
-    },
-    {
-      title: 'AI VIDEO AUTO CLIPPING, EDITING & POSTING(SCHEDULING)',
-      subtitle: 'Turn long videos into engaging short-form content faster.',
-      href: 'https://www.youtube.com/playlist?list=PLBkgEpssuZ8s',
-    },
-    {
-      title: 'FREELANCING - THE $50M UNTAPPED MARKET',
-      subtitle: 'Learn how to use these skills to offer services and create new income opportunities.',
-      href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzWwEOvif3DALhmY2oqnf48P',
-    },
-    {
-      title: 'MAKE.COM',
-      subtitle: 'Create Advanced Automated Workflows',
-      href: 'https://www.youtube.com/playlist?list=PLTN0SRhUbpf0',
-      notice: 'Still under construction — more videos are being added',
+      groupTitle: 'Sales & Marketing',
+      groupSubtitle: 'Turn your AI and automation skills into consistent clients and sales.',
+      items: [
+        {
+          title: 'MARKETING 101: UNDERSTANDING THE WHO, WHAT, HOW & WHY!',
+          subtitle: 'Must watch if you want to sell anything online today.',
+          href: 'https://www.youtube.com/playlist?list=PLYFx2PudBxIY',
+        },
+        {
+          title: '100X SALES SYSTEM (100X SALES MASTERY)',
+          subtitle: 'This will teach you how to sell anything to anyone — from beginner level to professional.',
+          href: 'https://www.youtube.com/playlist?list=PLYMPbkF2C5CY',
+        },
+        {
+          title: 'FREELANCING - THE $50M UNTAPPED MARKET',
+          subtitle: 'Learn how to use these skills to offer services and create new income opportunities.',
+          href: 'https://www.youtube.com/playlist?list=PLJgVUrDMslzWwEOvif3DALhmY2oqnf48P',
+        },
+      ],
     },
   ];
 
@@ -244,35 +272,50 @@ function HiddenCourseBundlePage() {
           </p>
         </header>
 
-        <div className="grid gap-5 md:grid-cols-2">
-          {courseItems.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-[22px] border border-portfolio-border bg-portfolio-card p-5 sm:p-6"
-            >
-              <h2 className="text-lg font-semibold uppercase tracking-[0.12em] text-portfolio-gold sm:text-xl">
-                {item.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-portfolio-muted sm:text-base">
-                {item.subtitle}
-              </p>
-              {item.notice && (
-                <p className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-portfolio-gold/80 sm:text-sm">
-                  {item.notice}
+        <div className="space-y-12">
+          {courseGroups.map((group) => (
+            <section key={group.groupTitle}>
+              <div className="mb-6 border-b border-portfolio-border pb-3">
+                <h2 className="text-xl font-bold uppercase tracking-[0.14em] text-white sm:text-2xl">
+                  {group.groupTitle}
+                </h2>
+                <p className="mt-1 text-sm text-portfolio-muted sm:text-base">
+                  {group.groupSubtitle}
                 </p>
-              )}
-
-              <div className="mt-6">
-                <a
-                  href={item.href}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="inline-flex w-full items-center justify-center rounded-xl border border-portfolio-gold bg-portfolio-gold px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e7c75c] focus:outline-none focus:ring-2 focus:ring-portfolio-gold focus:ring-offset-2 focus:ring-offset-portfolio-bg"
-                >
-                  WATCH THIS COURSE
-                </a>
               </div>
-            </article>
+
+              <div className="grid gap-5 md:grid-cols-2">
+                {group.items.map((item) => (
+                  <article
+                    key={item.title}
+                    className="rounded-[22px] border border-portfolio-border bg-portfolio-card p-5 sm:p-6"
+                  >
+                    <h3 className="text-lg font-semibold uppercase tracking-[0.12em] text-portfolio-gold sm:text-xl">
+                      {item.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-portfolio-muted sm:text-base">
+                      {item.subtitle}
+                    </p>
+                    {item.notice && (
+                      <p className="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-portfolio-gold/80 sm:text-sm">
+                        {item.notice}
+                      </p>
+                    )}
+
+                    <div className="mt-6">
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="inline-flex w-full items-center justify-center rounded-xl border border-portfolio-gold bg-portfolio-gold px-4 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-black transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e7c75c] focus:outline-none focus:ring-2 focus:ring-portfolio-gold focus:ring-offset-2 focus:ring-offset-portfolio-bg"
+                      >
+                        WATCH THIS COURSE
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
           ))}
         </div>
 
